@@ -1,0 +1,67 @@
+{
+  "whatsapp": {
+    "telefone": "555184512105",
+    "apiKey": "4852876",
+    "ativo": true
+  },
+  "telegram": {
+    "botToken": "",
+    "chatId": "",
+    "ativo": false
+  },
+  "sistema": {
+    "intervaloMinutos": 1,
+    "niveisAlerta": [
+      {
+        "dias": 60,
+        "nome": "2 MESES",
+        "emoji": "📅",
+        "cor": "info",
+        "ativo": true
+      },
+      {
+        "dias": 30,
+        "nome": "30 DIAS",
+        "emoji": "⚠️",
+        "cor": "warning",
+        "ativo": true
+      },
+      {
+        "dias": 15,
+        "nome": "15 DIAS",
+        "emoji": "🟡",
+        "cor": "attention",
+        "ativo": true
+      },
+      {
+        "dias": 10,
+        "nome": "10 DIAS",
+        "emoji": "🟠",
+        "cor": "caution",
+        "ativo": true
+      },
+      {
+        "dias": 5,
+        "nome": "5 DIAS",
+        "emoji": "🔴",
+        "cor": "urgent",
+        "ativo": true
+      },
+      {
+        "dias": 1,
+        "nome": "1 DIA",
+        "emoji": "🚨",
+        "cor": "critical",
+        "ativo": true
+      },
+      {
+        "dias": 0,
+        "nome": "HOJE",
+        "emoji": "💀",
+        "cor": "expired",
+        "ativo": true
+      }
+    ],
+    "ativo": true
+  }
+}

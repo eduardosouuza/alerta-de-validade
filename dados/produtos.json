@@ -1,0 +1,79 @@
+[
+  {
+    "id": "17543680751902",
+    "nome": "🔴 Leite Integral",
+    "categoria": "Alimentos",
+    "dataValidade": "2025-08-15",
+    "observacoes": "TESTE GAY\n",
+    "dataCadastro": "2025-08-05 10:01:00",
+    "notificado": true,
+    "dataNotificacao": "2025-08-10T16:18:53.791Z",
+    "dataAtualizacao": "2025-08-10 13:31:59"
+  },
+  {
+    "id": "17543680751903",
+    "nome": "🟠 Vitamina C",
+    "categoria": "Suplementos",
+    "dataValidade": "2025-08-15",
+    "observacoes": "Teste de alerta de 10 dias",
+    "dataCadastro": "2025-08-05 10:02:00",
+    "notificado": true,
+    "dataNotificacao": "2025-08-10T16:18:56.051Z"
+  },
+  {
+    "id": "17543680751904",
+    "nome": "🟡 Iogurte Natural",
+    "categoria": "Alimentos",
+    "dataValidade": "2025-08-20",
+    "observacoes": "Teste de alerta de 15 dias",
+    "dataCadastro": "2025-08-05 10:03:00",
+    "notificado": true,
+    "dataNotificacao": "2025-08-10T16:18:58.307Z"
+  },
+  {
+    "id": "17543680751905",
+    "nome": "⚠️ Protetor Solar",
+    "categoria": "Cosméticos",
+    "dataValidade": "2025-09-04",
+    "observacoes": "Teste de alerta de 30 dias",
+    "dataCadastro": "2025-08-05 10:04:00",
+    "notificado": true,
+    "dataNotificacao": "2025-08-10T16:19:00.563Z"
+  },
+  {
+    "id": "1754369529568",
+    "nome": "teste dois milhoes",
+    "categoria": "gay",
+    "dataValidade": "2025-08-07",
+    "observacoes": "",
+    "dataCadastro": "2025-08-05 01:52:09",
+    "notificado": false
+  },
+  {
+    "id": "1754843542751",
+    "nome": "Bala fini TIAGO",
+    "categoria": "Geral",
+    "dataValidade": "2025-08-25",
+    "observacoes": "",
+    "dataCadastro": "2025-08-10 13:32:22",
+    "notificado": false
+  },
+  {
+    "id": "1754843668890",
+    "nome": "30 DIAS TESTE GAZON",
+    "categoria": "Geral",
+    "dataValidade": "2025-09-10",
+    "observacoes": "",
+    "dataCadastro": "2025-08-10 13:34:28",
+    "notificado": false
+  },
+  {
+    "id": "1754868406507",
+    "nome": "PIPOCA 200g",
+    "categoria": "doce",
+    "dataValidade": "2025-08-30",
+    "observacoes": "",
+    "dataCadastro": "2025-08-10 20:26:46",
+    "notificado": false
+  }
+]

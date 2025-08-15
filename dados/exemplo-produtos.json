@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1704109200000",
+    "nome": "Remédio para Pressão",
+    "categoria": "Medicamentos",
+    "dataValidade": "2024-02-15",
+    "observacoes": "Tomar 1 comprimido pela manhã",
+    "dataCadastro": "2024-01-15 10:30:00",
+    "notificado": false
+  },
+  {
+    "id": "1704109260000",
+    "nome": "Leite Integral",
+    "categoria": "Alimentos",
+    "dataValidade": "2024-01-25",
+    "observacoes": "Manter refrigerado",
+    "dataCadastro": "2024-01-15 10:31:00",
+    "notificado": false
+  },
+  {
+    "id": "1704109320000",
+    "nome": "Vitamina C",
+    "categoria": "Suplementos",
+    "dataValidade": "2024-03-10",
+    "observacoes": "Tomar 1 vez ao dia",
+    "dataCadastro": "2024-01-15 10:32:00",
+    "notificado": false
+  },
+  {
+    "id": "1704109380000",
+    "nome": "Iogurte Natural",
+    "categoria": "Alimentos",
+    "dataValidade": "2024-01-20",
+    "observacoes": "Verificar consistência antes de consumir",
+    "dataCadastro": "2024-01-15 10:33:00",
+    "notificado": false
+  },
+  {
+    "id": "1704109440000",
+    "nome": "Protetor Solar FPS 60",
+    "categoria": "Cosméticos",
+    "dataValidade": "2024-12-31",
+    "observacoes": "Aplicar 30 min antes da exposição",
+    "dataCadastro": "2024-01-15 10:34:00",
+    "notificado": false
+  }
+] 

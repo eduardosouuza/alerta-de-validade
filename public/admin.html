@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Sistema de Validades</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .header-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-config { border-left: 4px solid #667eea; }
+        .nivel-item { 
+            border: 1px solid #dee2e6; 
+            border-radius: 8px; 
+            transition: all 0.2s;
+        }
+        .nivel-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #28a745;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .config-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark header-gradient">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-cog me-2"></i>Configurações do Sistema
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Produtos</a>
+                <a class="nav-link" href="/dashboard"><i class="fas fa-chart-line me-1"></i>Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Status de Conexão -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-1">
+                                    <i class="fas fa-server text-primary me-2"></i>
+                                    Status da Conexão
+                                </h5>
+                                <span id="conexaoStatus" class="text-muted">Verificando...</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-outline-primary" onclick="testarConexao()">
+                                    <i class="fas fa-sync-alt me-1"></i>Testar Conexão
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Configurações do Sistema -->
+            <div class="col-lg-8">
+                <div class="config-section">
+                    <h4><i class="fas fa-robot text-primary me-2"></i>Automação do Sistema</h4>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Intervalo de Verificação</label>
+                            <select class="form-select" id="intervaloSistema">
+                                <option value="1">1 minuto</option>
+                                <option value="5">5 minutos</option>
+                                <option value="10">10 minutos</option>
+                                <option value="15">15 minutos</option>
+                                <option value="30">30 minutos</option>
+                                <option value="60">1 hora</option>
+                                <option value="360">6 horas</option>
+                            </select>
+                            <small class="form-text text-muted">Com que frequência o sistema deve verificar os produtos</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status da Automação</label>
+                            <div class="form-control border-0 bg-transparent">
+                                <label class="switch">
+                                    <input type="checkbox" id="sistemaAtivo">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="ms-2" id="statusTexto">Sistema Inativo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações do WhatsApp -->
+                <div class="config-section">
+                    <h4><i class="fab fa-whatsapp text-success me-2"></i>WhatsApp</h4>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Número de Telefone</label>
+                            <input type="text" class="form-control" id="whatsappTelefone" placeholder="+5511999887766">
+                            <small class="form-text text-muted">Formato internacional com código do país</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">API Key (CallMeBot)</label>
+                            <input type="text" class="form-control" id="whatsappApiKey" placeholder="123456">
+                            <small class="form-text text-muted">Sua chave API do CallMeBot</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Status WhatsApp</label>
+                            <div class="form-control border-0 bg-transparent">
+                                <label class="switch">
+                                    <input type="checkbox" id="whatsappAtivo">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="ms-2">Ativo</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-success" onclick="testarWhatsApp()" style="margin-top: 32px;">
+                                <i class="fab fa-whatsapp me-1"></i>Testar WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações do Telegram -->
+                <div class="config-section">
+                    <h4><i class="fab fa-telegram text-info me-2"></i>Telegram (Opcional)</h4>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Bot Token</label>
+                            <input type="text" class="form-control" id="telegramToken" placeholder="123456:ABC...">
+                            <small class="form-text text-muted">Token do bot do Telegram</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Chat ID</label>
+                            <input type="text" class="form-control" id="telegramChatId" placeholder="-123456789">
+                            <small class="form-text text-muted">ID do chat ou grupo</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Status Telegram</label>
+                            <div class="form-control border-0 bg-transparent">
+                                <label class="switch">
+                                    <input type="checkbox" id="telegramAtivo">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="ms-2">Ativo</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-info" onclick="testarTelegram()" style="margin-top: 32px;">
+                                <i class="fab fa-telegram me-1"></i>Testar Telegram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Níveis de Alerta -->
+                <div class="config-section">
+                    <h4><i class="fas fa-bell text-warning me-2"></i>Níveis de Alerta</h4>
+                    <p class="text-muted">Configure quando o sistema deve enviar notificações</p>
+                    
+                    <div id="niveisAlerta">
+                        <!-- Níveis serão carregados aqui -->
+                    </div>
+                    
+                    <button class="btn btn-outline-primary btn-sm" onclick="adicionarNivel()">
+                        <i class="fas fa-plus me-1"></i>Adicionar Nível
+                    </button>
+                </div>
+            </div>
+
+            <!-- Painel de Controle -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="fas fa-play-circle me-2"></i>Controle Rápido</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success" onclick="iniciarSistema()">
+                                <i class="fas fa-play me-1"></i>Iniciar Sistema
+                            </button>
+                            <button class="btn btn-danger" onclick="pararSistema()">
+                                <i class="fas fa-stop me-1"></i>Parar Sistema
+                            </button>
+                            <button class="btn btn-primary" onclick="verificarAgora()">
+                                <i class="fas fa-sync-alt me-1"></i>Verificar Agora
+                            </button>
+                            <hr>
+                            <button class="btn btn-outline-primary" onclick="salvarConfiguracoes()">
+                                <i class="fas fa-save me-1"></i>Salvar Configurações
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="carregarConfiguracoes()">
+                                <i class="fas fa-download me-1"></i>Recarregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações do Sistema -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informações</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="infoSistema">
+                            <div class="mb-2">
+                                <strong>Versão:</strong> <span class="text-muted">Web 1.0</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Produtos:</strong> <span id="infoProdutos" class="text-muted">0</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Notificações:</strong> <span id="infoNotificacoes" class="text-muted">0</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Última Verificação:</strong> 
+                                <span id="infoUltimaVerificacao" class="text-muted">Nunca</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let configuracoes = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarConfiguracoes();
+            carregarStatus();
+            
+            // Auto-refresh status a cada 30 segundos
+            setInterval(carregarStatus, 30000);
+        });
+
+        // Carregar configurações
+        async function carregarConfiguracoes() {
+            try {
+                const response = await fetch('/api/configuracoes');
+                configuracoes = await response.json();
+                
+                // Sistema
+                document.getElementById('intervaloSistema').value = configuracoes.sistema.intervaloMinutos;
+                document.getElementById('sistemaAtivo').checked = configuracoes.sistema.ativo;
+                atualizarStatusTexto();
+                
+                // WhatsApp
+                document.getElementById('whatsappTelefone').value = configuracoes.whatsapp.telefone;
+                document.getElementById('whatsappApiKey').value = configuracoes.whatsapp.apiKey;
+                document.getElementById('whatsappAtivo').checked = configuracoes.whatsapp.ativo;
+                
+                // Telegram
+                document.getElementById('telegramToken').value = configuracoes.telegram.botToken || '';
+                document.getElementById('telegramChatId').value = configuracoes.telegram.chatId || '';
+                document.getElementById('telegramAtivo').checked = configuracoes.telegram.ativo;
+                
+                // Níveis de alerta
+                renderizarNiveis();
+                
+                mostrarAlerta('Configurações carregadas', 'success');
+                
+            } catch (error) {
+                console.error('Erro ao carregar configurações:', error);
+                mostrarAlerta('Erro ao carregar configurações', 'danger');
+            }
+        }
+
+        // Carregar status
+        async function carregarStatus() {
+            try {
+                const response = await fetch('/api/sistema/status');
+                const status = await response.json();
+                
+                // Atualizar informações
+                document.getElementById('infoProdutos').textContent = status.totalProdutos;
+                document.getElementById('infoNotificacoes').textContent = status.totalNotificacoes;
+                document.getElementById('infoUltimaVerificacao').textContent = 
+                    status.ultimaVerificacao ? new Date(status.ultimaVerificacao).toLocaleString('pt-BR') : 'Nunca';
+                
+                // Atualizar status de conexão
+                document.getElementById('conexaoStatus').innerHTML = 
+                    `<i class="fas fa-circle text-success me-1"></i>Conectado - Sistema ${status.sistemaAtivo ? 'Ativo' : 'Inativo'}`;
+                
+            } catch (error) {
+                document.getElementById('conexaoStatus').innerHTML = 
+                    `<i class="fas fa-circle text-danger me-1"></i>Erro de conexão`;
+            }
+        }
+
+        // Renderizar níveis de alerta
+        function renderizarNiveis() {
+            const container = document.getElementById('niveisAlerta');
+            
+            const html = configuracoes.sistema.niveisAlerta.map((nivel, index) => `
+                <div class="nivel-item p-3 mb-2">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <input type="text" class="form-control form-control-sm" 
+                                   value="${nivel.emoji}" onchange="atualizarNivel(${index}, 'emoji', this.value)">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" class="form-control form-control-sm" 
+                                   value="${nivel.dias}" onchange="atualizarNivel(${index}, 'dias', this.value)">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-control-sm" 
+                                   value="${nivel.nome}" onchange="atualizarNivel(${index}, 'nome', this.value)">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" onchange="atualizarNivel(${index}, 'cor', this.value)">
+                                <option value="info" ${nivel.cor === 'info' ? 'selected' : ''}>Info</option>
+                                <option value="warning" ${nivel.cor === 'warning' ? 'selected' : ''}>Warning</option>
+                                <option value="urgent" ${nivel.cor === 'urgent' ? 'selected' : ''}>Urgent</option>
+                                <option value="critical" ${nivel.cor === 'critical' ? 'selected' : ''}>Critical</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="switch">
+                                <input type="checkbox" ${nivel.ativo ? 'checked' : ''} 
+                                       onchange="atualizarNivel(${index}, 'ativo', this.checked)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-outline-danger btn-sm" onclick="removerNivel(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <small class="text-muted">
+                                <strong>Dias:</strong> antes do vencimento | 
+                                <strong>Nome:</strong> identificação do nível | 
+                                <strong>Ativo:</strong> se deve enviar alertas
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+
+        // Atualizar nível
+        function atualizarNivel(index, campo, valor) {
+            if (campo === 'dias') valor = parseInt(valor);
+            configuracoes.sistema.niveisAlerta[index][campo] = valor;
+        }
+
+        // Adicionar nível
+        function adicionarNivel() {
+            const novoNivel = {
+                dias: 7,
+                nome: 'NOVO NÍVEL',
+                emoji: '🔔',
+                cor: 'info',
+                ativo: true
+            };
+            
+            configuracoes.sistema.niveisAlerta.push(novoNivel);
+            renderizarNiveis();
+        }
+
+        // Remover nível
+        function removerNivel(index) {
+            if (confirm('Tem certeza que deseja remover este nível?')) {
+                configuracoes.sistema.niveisAlerta.splice(index, 1);
+                renderizarNiveis();
+            }
+        }
+
+        // Atualizar status texto
+        function atualizarStatusTexto() {
+            const checkbox = document.getElementById('sistemaAtivo');
+            const texto = document.getElementById('statusTexto');
+            texto.textContent = checkbox.checked ? 'Sistema Ativo' : 'Sistema Inativo';
+        }
+
+        // Event listeners
+        document.getElementById('sistemaAtivo').addEventListener('change', atualizarStatusTexto);
+
+        // Salvar configurações
+        async function salvarConfiguracoes() {
+            try {
+                // Atualizar configurações com valores dos inputs
+                configuracoes.sistema.intervaloMinutos = parseInt(document.getElementById('intervaloSistema').value);
+                configuracoes.sistema.ativo = document.getElementById('sistemaAtivo').checked;
+                
+                configuracoes.whatsapp.telefone = document.getElementById('whatsappTelefone').value;
+                configuracoes.whatsapp.apiKey = document.getElementById('whatsappApiKey').value;
+                configuracoes.whatsapp.ativo = document.getElementById('whatsappAtivo').checked;
+                
+                configuracoes.telegram.botToken = document.getElementById('telegramToken').value;
+                configuracoes.telegram.chatId = document.getElementById('telegramChatId').value;
+                configuracoes.telegram.ativo = document.getElementById('telegramAtivo').checked;
+                
+                const response = await fetch('/api/configuracoes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(configuracoes)
+                });
+                
+                if (response.ok) {
+                    mostrarAlerta('Configurações salvas com sucesso!', 'success');
+                    setTimeout(carregarStatus, 1000);
+                } else {
+                    mostrarAlerta('Erro ao salvar configurações', 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro de conexão', 'danger');
+            }
+        }
+
+        // Controles do sistema
+        async function iniciarSistema() {
+            await controlarSistema('iniciar');
+        }
+
+        async function pararSistema() {
+            await controlarSistema('parar');
+        }
+
+        async function controlarSistema(acao) {
+            try {
+                const response = await fetch(`/api/sistema/${acao}`, {
+                    method: 'POST'
+                });
+                
+                const resultado = await response.json();
+                
+                if (resultado.sucesso) {
+                    mostrarAlerta(resultado.status, 'success');
+                    setTimeout(() => {
+                        carregarConfiguracoes();
+                        carregarStatus();
+                    }, 1000);
+                } else {
+                    mostrarAlerta(resultado.erro || 'Erro na operação', 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro de conexão', 'danger');
+            }
+        }
+
+        // Verificar agora
+        async function verificarAgora() {
+            try {
+                const response = await fetch('/api/verificar-agora', {
+                    method: 'POST'
+                });
+                
+                const resultado = await response.json();
+                
+                if (resultado.sucesso) {
+                    mostrarAlerta(`Verificação concluída: ${resultado.notificacoesEnviadas} notificações enviadas`, 'success');
+                    setTimeout(carregarStatus, 1000);
+                } else {
+                    mostrarAlerta('Erro na verificação', 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro de conexão', 'danger');
+            }
+        }
+
+        // Testar notificações
+        async function testarWhatsApp() {
+            await testarNotificacao('whatsapp');
+        }
+
+        async function testarTelegram() {
+            await testarNotificacao('telegram');
+        }
+
+        async function testarNotificacao(tipo) {
+            try {
+                const response = await fetch('/api/testar-notificacao', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        tipo,
+                        mensagem: `🧪 TESTE DE CONFIGURAÇÃO\n\nTeste da plataforma ${tipo.toUpperCase()}\n\nData: ${new Date().toLocaleString('pt-BR')}\n\nSistema Web de Controle de Validades`
+                    })
+                });
+                
+                const resultado = await response.json();
+                
+                if (resultado.sucesso) {
+                    mostrarAlerta(`Teste ${tipo} enviado com sucesso! Verifique a mensagem.`, 'success');
+                } else {
+                    mostrarAlerta(`Erro no teste ${tipo}: ${resultado.resposta}`, 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro de conexão', 'danger');
+            }
+        }
+
+        // Testar conexão
+        async function testarConexao() {
+            await carregarStatus();
+            mostrarAlerta('Conexão testada', 'info');
+        }
+
+        // Mostrar alerta
+        function mostrarAlerta(mensagem, tipo) {
+            const container = document.getElementById('alertContainer');
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show`;
+            alerta.innerHTML = `
+                ${mensagem}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            container.appendChild(alerta);
+            
+            setTimeout(() => {
+                if (alerta.parentNode) {
+                    alerta.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
